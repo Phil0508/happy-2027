@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03040a">
+<meta name="robots" content="noindex">
+<title>Happy New Year 2027</title>
+<meta name="description" content="실행을 누르면 한강에 글자로 된 불꽃이 터져요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy New Year 2027">
+<meta property="og:description" content="실행을 누르면 한강에 글자로 된 불꽃이 터져요.">
+<meta property="og:image" content="https://phil0508.github.io/happy-2027/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060913'/%3E%3Cg stroke='%23ffd27a' stroke-width='3.6'%3E%3Cpath d='M16 16V5M16 16l10.5-3.4M16 16l6.5 9M16 16l-6.5 9M16 16L5.500 12.600'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<style>
+:root{--ink:#e9edf7;--dim:#7d88a3;--panel:#0a0f1c;--edge:#1c2641;--gold:#ffd27a;--rose:#ff93a8;--sky:#86c9ff;--mint:#86e3b9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#03040a;color:var(--ink);overflow:hidden;overscroll-behavior:none}
+body{font-family:Jost,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.mid{position:fixed;left:0;right:0;top:0;text-align:center;pointer-events:none;line-height:1;text-shadow:0 0 2px rgba(3,4,10,.9),0 0 7px rgba(3,4,10,.75)}
+#greet span,#count span{display:inline-block;transform:translateY(-50%)}
+#greet{font-weight:500;font-size:clamp(19px,5.2vw,40px);opacity:0;transition:opacity .9s}
+#greet.on{opacity:1;transition-duration:.25s}
+#count{font-weight:500;font-size:clamp(40px,11vw,70px)}
+#count span{animation:tick 1s ease-out both}
+@keyframes tick{0%{opacity:0;scale:1.5}14%{opacity:1;scale:1}72%{opacity:1}100%{opacity:0}}
+#win{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(calc(100vw - 24px),500px);transform:translateX(-50%);background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+#win header{display:flex;align-items:center;gap:8px;height:52px;padding:0 8px 0 16px;border-bottom:1px solid var(--edge)}
+#win i{width:11px;height:11px;border-radius:50%;background:#ff6159}#win i+i{background:#ffbd2e}#win i+i+i{background:#28c840}
+#win b{flex:1;font:400 14px "Nanum Gothic Coding",monospace;color:var(--dim);padding-left:8px}
+#run{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 14px;border-radius:9px;background:var(--gold);color:#1d1503;font-weight:700;font-size:16px}
+#run svg{width:11px;height:13px;fill:currentColor}
+#run.go{animation:call 1.7s ease-in-out infinite}
+#run.on{background:none;color:var(--dim);font-weight:400;font-size:14px;cursor:default}#run.on svg{display:none}#run.re{background:none;box-shadow:inset 0 0 0 1px #4a4330;color:var(--gold);font-size:15px}
+@keyframes call{50%{box-shadow:0 0 0 6px rgba(255,210,122,.22)}}
+#view{height:209px;padding:10px 0;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 17px);mask-image:linear-gradient(transparent,#000 17px)}
+#code{list-style:none;font:400 15px/21px "Nanum Gothic Coding",Menlo,Consolas,monospace;white-space:pre;transition:transform .3s ease-out}
+#code li{height:21px;padding-left:46px;position:relative}
+#code li::before{content:attr(data-n);position:absolute;left:0;width:32px;text-align:right;color:#3f4a66}
+#code .k{color:var(--rose)}#code .f{color:var(--sky)}#code .s{color:var(--mint)}#code .d{color:var(--gold)}#code .p{color:var(--dim)}
+#code li.at::after{content:"";display:inline-block;width:2px;height:17px;background:var(--ink);vertical-align:-3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#snd{position:fixed;z-index:2;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;opacity:.72}
+#snd svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#snd[aria-pressed=false] .w{display:none}#snd[aria-pressed=true] .x{display:none}
+#tip{position:fixed;left:0;right:0;top:0;text-align:center;font-size:16px;line-height:1;pointer-events:none;opacity:0;transition:opacity .8s;text-shadow:0 0 3px #03040a,0 0 9px #03040a,0 0 16px #03040a}#tip.on{opacity:1}
+#code .c{color:#93a4cf}
+#no{display:none;position:fixed;inset:auto 24px 50%;text-align:center;font-size:17px;line-height:1.6}
+.no #no{display:block}.no #win,.no #snd,.no #c{display:none}
+@media (max-width:374px){#code{font-size:14px}#code li{padding-left:38px}#code li::before{width:26px}}
+@media (max-height:600px){#view{height:167px}}
+@media (min-aspect-ratio:115/100){#win{left:28px;bottom:28px;width:430px;transform:none}}
+@media (max-height:430px) and (min-aspect-ratio:115/100){#win{left:12px;bottom:12px;width:344px}#view{height:104px}}
+@media (prefers-reduced-motion:reduce){#run.go,#code li.at::after{animation:none}#code{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<p id="count" class="mid" aria-live="assertive"></p>
+<h1 id="greet" class="mid"><span>Happy New Year 2027</span></h1>
+<button id="snd" type="button" aria-label="소리" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9.200a4 4 0 010 5.600M18 6.700a7.500 7.500 0 010 10.600"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+<section id="win" aria-label="2027.py">
+  <header><i></i><i></i><i></i><b>2027.py</b><button id="run" type="button"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.500L0 13z"/></svg>실행</button></header>
+  <div id="view" aria-hidden="true"><ol id="code"></ol></div>
+</section>
+<p id="tip">하늘을 눌러 보세요</p>
+<p id="no">이 브라우저에서는 불꽃을 그릴 수 없어요.<br>사파리나 크롬으로 열어 주세요.</p>
+
+<script>
+(() => {
+'use strict';
+const $ = i => document.getElementById(i), cv = $('c'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k), rnd = Math.random;
+const seeded = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+const gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+if (!gl) { document.body.classList.add('no'); $('greet').classList.add('on'); return }
+const HDR = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
+
+/* ───────── 글자판: 불꽃과 도시와 물결은 전부 이 글자들로 그린다 ───────── */
+const atlas = (() => {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillRect(0, 0, 512, 128); g.strokeStyle = g.fillStyle = '#fff';
+  const cell = (i, f) => { g.save(); g.translate(i % 8 * 64 + 32, (i >> 3) * 64 + 32); f(); g.restore() }, seg = (a, b, x, y, w) => { g.lineWidth = w; g.beginPath(); g.moveTo(a, b); g.lineTo(x, y); g.stroke() }, dot = (x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill() };
+  cell(0, () => { for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * .4; seg(0, 0, Math.cos(a) * 23, Math.sin(a) * 23, 9.500) } }); // *
+  cell(1, () => { seg(-20, 0, 20, 0, 8); seg(0, -20, 0, 20, 8) });       // +
+  cell(2, () => seg(0, -25, 0, 25, 8));                                  // |
+  cell(3, () => seg(-12, 23, 12, -23, 8));                               // /
+  cell(4, () => seg(-23, 0, 23, 0, 9));                                  // -
+  cell(5, () => seg(-12, -23, 12, 23, 8));                               // \
+  cell(6, () => { dot(0, -11, 6); dot(0, 11, 6) });                      // :
+  cell(7, () => dot(0, 0, 6.500));                                       // .
+  cell(8, () => seg(0, -16, 0, -1, 7));                                  // '
+  cell(9, () => { seg(0, -23, 0, 7, 7); dot(0, 20, 5) });                // !
+  cell(10, () => { seg(-23, -9, 23, -9, 8); seg(-23, 9, 23, 9, 8) });    // =
+  cell(11, () => { g.lineWidth = 8; g.beginPath(); g.moveTo(-22, 5); g.bezierCurveTo(-12, -16, 10, 18, 22, -5); g.stroke() }); // ~
+  cell(12, () => { const d = g.createRadialGradient(0, 0, 0, 0, 0, 31); for (let i = 0; i <= 8; i++) d.addColorStop(i / 8, `rgba(255,255,255,${Math.pow(1 - i / 8, 2.200)})`); g.fillStyle = d; g.fillRect(-32, -32, 64, 64) }); // 물에 비칠 때 쓰는 번진 점
+  cell(13, () => g.fillRect(-12, -12, 24, 24));                          // 건물 몸통
+  cell(14, () => dot(0, 0, 12));                                         // 가로등
+  return c;
+})();
+
+/* ───────── 그리는 규칙(셰이더) ───────── */
+const V3 = '#version 300 es\nprecision highp float;precision highp int;\n', H1 = 'float h1(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}\n', UV = 'vec2 uvOf(float g,vec2 q){return(vec2(mod(g,8.),floor(g/8.))+vec2(q.x+.5,.5-q.y))/vec2(8.,2.);}\n';
+const FULL = V3 + 'out vec2 v;void main(){v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0.,1.);}';
+const GLYPH = V3 + 'in vec2 vU;in vec3 vC;out vec4 o;uniform sampler2D uAt;void main(){o=vec4(vC*texture(uAt,vU).r,1.);}';
+const FIRE = V3 + H1 + UV + `
+layout(location=0) in vec4 aD;   // 날아갈 방향(모양 불꽃은 자리), 씨앗
+layout(location=1) in vec4 aC;   // 모양 불꽃의 색, 빠르기 차이
+uniform vec4 uPj,uO,uP,uQ;       // 화면 맞춤 / 자리·종류·꽃잎 / 빠르기·공기저항·중력·수명 / 꼬리 글자 수·식는 빠르기·크기·반짝임
+uniform vec3 uA,uB,uE;uniform mat3 uR;uniform float uT,uNow,uMini,uVr;
+out vec2 vU;out vec3 vC;
+float bar(vec2 v){float m=mod(floor(atan(v.y,v.x)*1.27324+.5),4.);return m<.5?4.:m<1.5?3.:m<2.5?2.:5.;} // 날아가는 쪽에 맞는 글자 - / | 역슬래시
+void main(){
+  int j=gl_VertexID/6,c=gl_VertexID-j*6;vec2 q=vec2(c==1||c==4||c==5,c==2||c==3||c==5)-.5;
+  float s=aD.w,fj=float(j),hs=h1(s*91.7+3.),I=0.,g=0.,sz=uQ.z*(.82+.36*h1(s*53.3+2.)),life=uP.w*(.74+.42*hs),L=uT/life;
+  vec2 p=uO.xy,v=vec2(0.,1.);vec3 col=uB;
+  if(uO.z<.5){                                   // 둥글게 터지는 불꽃
+    if(L<1.){
+      vec3 d=uR*aD.xyz;float sp=uP.x*(1.-aC.w*uVr),k=uP.y,an=atan(d.y,d.x);
+      if(uO.w>0.){sp*=.50+.52*abs(cos(an*uO.w*.5));col=mix(uB,uE,smoothstep(-.35,.35,sin(an*2.+.7)));}
+      float gr=smoothstep(0.,.80,uT);sz*=.60+.40*gr;
+      float eh=exp(-k*uT);vec2 vh=d.xy*sp*eh;vh.y-=uP.z*(1.-eh)/k;
+      float lag=log(1.+k*fj*sz*.84/max(length(vh),2.2))/k,ta=uT-lag,a=lag*uQ.y;   // 꼬리 글자는 지나온 길 위에 같은 간격으로 놓인다
+      if(ta>0.){
+        float e=exp(-k*ta),m=(1.-e)/k,ps=1./(1.-d.z*sp*m/190.);p+=d.xy*sp*m*ps;p.y-=uP.z*((ta-m)/k+.10*lag*lag);v=d.xy*sp*e;v.y-=uP.z*m;sz*=mix(1.,ps,.8);
+        vec3 hot=mix(uA,col,smoothstep(.02,.40,uT+a*.3));if(uO.w<=0.)hot=mix(hot,uE,smoothstep(.55,1.,L));
+        float tw=mix(1.,step(.36,h1(s*7.+floor(uNow*12.+s*40.)))*1.7,uQ.w*smoothstep(.36,.70,L));
+        I=smoothstep(1.,.68,L)*(.86+.26*d.z)*mix(.42,1.,gr);
+        if(j==0){I*=1.45*tw;sz*=.80;col=mix(hot,vec3(1.,.95,.87),.24+.42*smoothstep(.10,.55,L));g=h1(s*11.+floor(uNow*8.+s*30.))<.82?0.:1.;if(L>.9)g=7.;}
+        else{float z=h1(s*23.+fj*1.7);I*=1.05*exp(-a)*(.55+.70*h1(s*19.+fj*3.1));col=hot;g=a<.80?bar(v):a<1.45?6.:z<.7?7.:8.;p.x+=(z-.5)*min(a,1.6)*.6;}
+      }
+    }
+  }else if(uO.z<1.5){                            // 쏘아 올린 불씨
+    float T=uP.y,ag=(fj+s)*uQ.y,te=uT-ag;
+    if(te>0.&&te<T){float f=te/T;p=vec2(mix(uP.x,uO.x,f)+sin(te*9.)*.16,uO.y*(1.-pow(1.-f,1.75)));float z=h1(s*71.+fj*2.3);
+      p.x+=(z-.5)*ag*3.4;p.y-=ag*ag*7.;I=1.5*exp(-ag*4.6)*(.40+.9*h1(s*13.+fj+floor(uNow*22.)));col=mix(uA,uB,smoothstep(.0,.34,ag));
+      g=ag<.035?0.:ag<.17?(z<.72?2.:9.):ag<.33?6.:z<.55?7.:8.;sz*=ag<.17?1.:.85;}
+  }
+  if(uMini>.5){g=12.;sz*=3.6;I*=.38;}
+  if(I<.004){gl_Position=vec4(2.,2.,0.,1.);vU=vec2(0.);vC=vec3(0.);return;}
+  gl_Position=vec4((p+q*sz)*uPj.xy+uPj.zw,0.,1.);vU=uvOf(g,q);vC=col*I;
+}`;
+const CITY = V3 + H1 + UV + `
+layout(location=0) in vec4 iA;layout(location=1) in vec4 iB;layout(location=2) in vec4 iC; // 자리·크기 / 글자·기울기·씨앗·종류 / 색·밝기
+uniform vec4 uPj;uniform float uNow,uMini,uSp;uniform vec3 uLit;out vec2 vU;out vec3 vC;
+void main(){
+  vec2 q=vec2(gl_VertexID==1||gl_VertexID==4||gl_VertexID==5,gl_VertexID==2||gl_VertexID==3||gl_VertexID==5)-.5,p=iA.xy,z=iA.zw;float g=iB.x,s=iB.z,k=iB.w,I=iC.w;vec3 col=iC.rgb;
+  if(k==1.){I*=(.82+.18*sin(uNow*.6+s*44.))*step(.05,h1(s*31.+floor(uNow*.10+s*13.)));}      // 창문
+  else if(k==2.)I*=.18+.82*smoothstep(.2,1.,sin(uNow*2.+s*6.3));                              // 건물 꼭대기 빨간 불
+  else if(k==3.)I*=.55+.45*sin(uNow*(.7+s*1.8)+s*60.);                                        // 별
+  else if(k==4.)p.x=mod(p.x+(s>.5?1.:-1.)*(4.+s*5.)*uNow+uSp*.5,uSp)-uSp*.5;                  // 다리를 건너는 차
+  else if(k==5.)col+=uLit*.0032;                                                               // 건물 몸통은 불꽃이 터질 때 살짝 드러난다
+  if(uMini>.5){if(k==3.)I=0.;g=12.;z=vec2(max(z.x,z.y)*1.9);I*=.17;}
+  float a=cos(iB.y),b=sin(iB.y);vec2 o=q*z;o=vec2(o.x*a-o.y*b,o.x*b+o.y*a);
+  gl_Position=vec4((p+o)*uPj.xy+uPj.zw,0.,1.);vU=g==13.?uvOf(13.,vec2(0.)):uvOf(g,q);vC=col*I;
+}`;
+const BACK = V3 + `
+out vec4 o;uniform vec2 uS;uniform float uHz,uU,uNow,uVi;uniform sampler2D uRf,uAt;uniform vec3 uLit;
+float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
+vec3 soft(vec2 uv,float lod){ // 아주 작은 그림을 네모 자국 없이 크게 읽기
+  float n=256./exp2(lod);vec2 p=uv*n-.5,i=floor(p),f=p-i,g=1.-f,w0=g*g*g/6.,w1=(4.-6.*f*f+3.*f*f*f)/6.,w2=(4.-6.*g*g+3.*g*g*g)/6.,w3=f*f*f/6.,s0=w0+w1,s1=w2+w3,a=(i-.5+w1/s0)/n,b=(i+1.5+w3/s1)/n;
+  return(textureLod(uRf,a,lod).rgb*s0.x+textureLod(uRf,vec2(b.x,a.y),lod).rgb*s1.x)*s0.y+(textureLod(uRf,vec2(a.x,b.y),lod).rgb*s0.x+textureLod(uRf,b,lod).rgb*s1.x)*s1.y;
+}
+void main(){
+  vec2 px=gl_FragCoord.xy;float sky=uS.y-uHz,t=uNow;vec3 c;
+  if(px.y>=uHz){                                 // 하늘과 연기
+    float y=(px.y-uHz)/sky;vec2 uv=vec2(px.x/uS.x,y),w=px/uU*.045;
+    c=mix(vec3(.0030,.0044,.0125),vec3(.0004,.0006,.0022),smoothstep(0.,.60,y))+vec3(.0034,.0030,.0044)*exp(-y*13.);
+    float sm=n2(w+vec2(t*.05,-t*.02))*.6+n2(w*2.3-vec2(t*.04,0.))*.4;
+    c+=soft(uv,4.)*(.012+.15*sm*sm)+uLit*.0011*exp(-y*3.);
+  }else{                                         // 물결: 한 칸 한 칸이 - = ~ 글자
+    float rows=uHz/(uU*1.32),d=(uHz-px.y)/uHz,rw=pow(d,.80)*rows,r=floor(rw),fy=fract(rw),dr=pow((r+.5)/rows,1.25);
+    float cw=uU*mix(1.35,2.5,dr),of=h2(vec2(r,7.)),x=(px.x-.5*uS.x)/cw+of,ci=floor(x),fx=fract(x),X=(ci+.5-of)*cw,xu=X/uU,z=h2(vec2(ci,r));
+    float sw=n2(vec2(xu*.040+t*.12+r*.21,r*.36-t*.62)),rp=n2(vec2(xu*.17-t*.55,r*1.6+t*.8));
+    vec2 uv=vec2(.5+X/uS.x+(rp-.5)*.055*(.35+dr),clamp((uHz-0.)*dr/uVi*.98+(sw-.5)*.30+(rp-.5)*.12,.02,.97));
+    vec3 k=textureLod(uRf,uv,2.4).rgb*.95+textureLod(uRf,uv,4.4).rgb*1.5;
+    k+=textureLod(uRf,vec2(uv.x,.025+.055*rp),2.2).rgb*exp(-dr*5.5)*.9;      // 도시 불빛
+    float st=smoothstep(.40,.72,sw*.60+rp*.50);k*=.05+1.30*st;
+    float l=max(k.r,max(k.g,k.b)),fl=h2(vec2(ci,r)+floor(t*4.5+z*5.)*.37),g=l>.62&&z>.35?10.:z<.05?11.:4.,on=step(fl*.42,l*2.3+.035);
+    float lod=max(0.,log2(64./cw)),a=textureLod(uAt,(vec2(mod(g,8.),floor(g/8.))+vec2(clamp(fx,.03,.97),.5+(fy-.5)*.62))/vec2(8.,2.),lod).r;
+    k=mix(k,k*k/max(l,.02),.25);
+    c=vec3(.0008,.0014,.0042)*(1.2-.6*dr)+uLit*.0006+k*.035;
+    c+=a*on*(min(k,vec3(2.2))*1.15+vec3(.0035,.0060,.0170)*(.3+st));
+    c*=smoothstep(0.,.02,d)*.6+.4;
+  }
+  o=vec4(c,1.);
+}`;
+const TAP = 'in vec2 v;out vec4 o;uniform sampler2D uX;uniform vec2 uH;vec3 t(float x,float y){return texture(uX,v+vec2(x,y)*uH).rgb;}\n';
+const DOWN = V3 + TAP + 'void main(){vec3 c=t(0.,0.)*.125+(t(-1.,1.)+t(1.,1.)+t(-1.,-1.)+t(1.,-1.))*.125+(t(0.,2.)+t(-2.,0.)+t(2.,0.)+t(0.,-2.))*.0625+(t(-2.,2.)+t(2.,2.)+t(-2.,-2.)+t(2.,-2.))*.03125;o=vec4(min(c,vec3(24.)),1.);}';
+const UP = V3 + TAP + 'void main(){o=vec4((t(0.,0.)*4.+(t(0.,1.)+t(-1.,0.)+t(1.,0.)+t(0.,-1.))*2.+t(-1.,1.)+t(1.,1.)+t(-1.,-1.)+t(1.,-1.))/16.,1.);}';
+const LAST = V3 + 'in vec2 v;out vec4 o;uniform sampler2D uX,uY;uniform float uK,uNow;void main(){vec3 c=texture(uX,v).rgb+texture(uY,v).rgb*uK;c=1.-exp(-c*1.35);c=pow(c,vec3(1./2.2));vec2 d=v-.5;c*=1.-.42*dot(d,d);vec3 q=fract(vec3(gl_FragCoord.xyx+fract(uNow)*61.)*.1031);q+=dot(q,q.yzx+33.33);o=vec4(c+(fract((q.x+q.y)*q.z)-.5)/200.,1.);}';
+
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o)); return o };
+const prog = (v, f, tex = {}) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name) } gl.useProgram(p); for (const k in tex) gl.uniform1i(u[k], tex[k]); return { p, u } };
+const pFire = prog(FIRE, GLYPH, { uAt: 0 }), pCity = prog(CITY, GLYPH, { uAt: 0 }), pBack = prog(FULL, BACK, { uAt: 0, uRf: 1 }), pDown = prog(FULL, DOWN, { uX: 2 }), pUp = prog(FULL, UP, { uX: 2 }), pLast = prog(FULL, LAST, { uX: 2, uY: 3 });
+gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+const tex = (n, r) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, r.t) };
+const target = (w, h, lv = 1) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, lv, HDR ? gl.RGBA16F : gl.RGBA8, w, h); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, lv > 1 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f, w, h } };
+const drop = r => { gl.deleteTexture(r.t); gl.deleteFramebuffer(r.f) };
+const pack = (data, sizes) => { const a = gl.createVertexArray(), b = gl.createBuffer(), st = sizes.reduce((x, y) => x + y) * 4; gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); let o = 0; sizes.forEach((s, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, st, o); gl.vertexAttribDivisor(i, 1); o += s * 4 }); gl.bindVertexArray(null); return { a, b, n: data.length * 4 / st } };
+const none = gl.createVertexArray(), sky = target(256, 256, 9);
+
+/* ───────── 불꽃 재료 ───────── */
+const ball = (() => { const N = 900, a = []; for (let i = 0; i < N; i++) { const z = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - z * z), p = i * 2.399963; a.push([r * Math.cos(p) + (rnd() - .5) * .07, r * Math.sin(p) + (rnd() - .5) * .07, z, rnd(), 0, 0, 0, rnd()]) } for (let i = N - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return pack(a.flat(), [4, 4]) })();
+
+/* ───────── 화면 맞추기 ───────── */
+let W = 0, H = 0, dpr = 1, U = 4, span = 100, hz = 0, vis = 0, main = null, bl = [], town = null, hull = null, now = 0, size = null;
+function resize() {
+  W = size ? size[0] : innerWidth; H = size ? size[1] : innerHeight; const d = size ? size[2] : dpr, w = Math.round(W * d), h = Math.round(H * d); U = Math.min(W, H * .72) / 100; span = W / U;
+  if (main) { drop(main); bl.forEach(drop) } cv.width = w; cv.height = h; main = target(w, h); bl = []; for (let i = 0, a = w, b = h; i < 6; i++) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); bl.push(target(a, b)) }
+  const wide = W > H * 1.15; vis = wide ? H : $('win').offsetTop; hz = wide ? H * .775 : clamp(vis - H * .085, H * .40, H * .775); if (town) { for (const x of [town, hull]) { gl.deleteVertexArray(x.a); gl.deleteBuffer(x.b) } } build();
+}
+function build() { // 한강 건너 여의도: 63빌딩, 파크원, IFC 와 다리
+  const r = seeded(63), q = .76, S = span / q, g = [], b = [], WARM = [1, .66, .28], COOL = [.50, .68, 1], raw = (x, y, w, h, c, I, ch, kind = 0, rot = 0) => g.push(x, y, w, h, ch, rot, r(), kind, c[0], c[1], c[2], I), put = (x, y, w, h, ...o) => raw(x * q, y * q, w * q, h * q, ...o);
+  for (let i = 0; i < span * .9; i++) raw((r() - .5) * span, 24 + r() * 140, 1.7, 1.7, [.75, .84, 1], .08 + r() * r() * .40, r() < .8 ? 7 : 1, 3);
+  const tower = (x, w, h, o = {}) => {
+    const c = o.c || (r() < .55 ? WARM : COOL), on = o.on || .34 + r() * .3, at = y => w * (1 - (o.tp || 0) * Math.pow(y / h, 1.5));
+    for (let y = 0; y < h; y += 1.45) {
+      const ww = at(y); b.push(x * q, (5.1 + y) * q, ww * q, 1.5 * q, 13, 0, 0, 5, .0009, .0014, .0038, 1); const n = Math.floor((ww - .5) / 1.08);
+      for (let i = 0; i < n; i++) { const X = (i - (n - 1) / 2) * 1.08; if (o.cut && y > h - 5 && X / ww + .5 > (h - y) / 5) continue; if (r() < on) { const k = .55 + r() * .9; put(x + X, 4.4 + y + .75, 1.75, 1.75, r() < .12 ? COOL : c, .34 * k, r() < .62 ? 6 : r() < .6 ? 7 : 2, 1) } }
+      if (o.edge && y > 4.2) for (const s of [-1, 1]) put(x + s * (ww / 2 - .1), 4.4 + y + .75, 2.1, 2.1, [1, .07, .07], .34, 2);
+    }
+    if (!o.cut) for (let X = -at(h) / 2 + .5; X < at(h) / 2; X += 1.05) put(x + X, 4.9 + h, 1.3, 1.6, COOL, .30, 4);
+    if (h > 17) put(x + (o.cut ? -w * .3 : 0), 6.2 + h, 1.7, 1.7, [1, .05, .08], 1.5, 14, 2);
+  };
+  for (let x = -S / 2 - 2; x < S / 2 + 3;) { const w = 4 + r() * 4.5, a = Math.abs(x + w / 2); tower(x + w / 2, w, a < 52 ? 4.5 + r() * 8 : 5 + r() * 13); x += w + r() * 1.4 }
+  tower(-44, 7, 17, { c: COOL }); tower(-26.5, 9.6, 27, { c: [1, .60, .17], tp: .24, on: .86 }); tower(-14.5, 6.6, 15.5, { c: WARM }); tower(-4.5, 6, 19.5, { c: COOL, cut: 1, on: .5 }); tower(3.2, 6.6, 25, { c: COOL, cut: 1, on: .52 });
+  tower(14.5, 7, 32.500, { c: COOL, edge: 1, on: .42 }); tower(23.6, 7, 26, { c: COOL, edge: 1, on: .42 }); tower(35, 7.4, 21, { c: WARM, on: .5 }); tower(45, 6.4, 14.5, { c: COOL });
+  for (let x = -S / 2; x < S / 2; x += 1.25) { put(x, 6.95, 1.45, 1.9, COOL, .42, 4); put(x + .6, 6.15, 1.35, 1.7, WARM, .50, 4); if (r() < .7) put(x, 1.3 + r() * 3.4, 1.4, 1.4, r() < .6 ? WARM : COOL, .10 + r() * .16, 7, 1) }
+  for (let x = 2.6; x < S / 2 + 3; x += 5.2) for (const s of [-1, 1]) { put(s * x, 8.7, 2.5, 2.5, [1, .86, .60], 1.05, 14); put(s * x, 7.8, 1.6, 1.6, COOL, .25, 2) }
+  for (let p = 12.5; p < S / 2 + 26; p += 25) for (const s of [-1, 1]) { // 기둥과 아치
+    const x = s * p; for (const k of [-.95, 0, .95]) for (const y of [2.9, 4.6]) put(x + k, y, 1.9, 2.1, [.30, .52, 1], .52, 2); put(x, 1.75, 2.6, 2.6, [1, .92, .74], 1.15, 1); for (const k of [-1.5, 0, 1.5]) put(x + k, .62, 1.9, 1.7, WARM, .75, 4);
+    if (s > 0) for (const c of p === 12.5 ? [0, 25] : [p + 12.5, -(p - 12.5)]) for (let u = -.92; u <= .93; u += .077) put(c + u * 12.5, 1.7 + 3.95 * (1 - u * u), 1.35, 1.9, WARM, .85, 4, 0, Math.atan(-2 * 3.95 * u / 12.5));
+  }
+  for (let i = 0; i < span * .32; i++) { const red = r() < .5; g.push((r() - .5) * span, (red ? 7.7 : 7.45) * q, 1.5, 1.5, 7, 0, red ? r() * .49 : .51 + r() * .49, 4, ...(red ? [1, .10, .06] : [1, .92, .78]), .8) }
+  town = pack(g, [4, 4, 4]); hull = pack(b, [4, 4, 4]);
+}
+
+/* ───────── 터뜨리기 ───────── */
+const live = [], Q = [], later = (s, f) => { Q.push([now + s, f]); Q.sort((a, b) => a[0] - b[0]) };
+const C = { silver: [1, .80, .52], gold: [1, .48, .10], red: [1, .02, .03], rose: [1, .03, .16], orange: [1, .19, .015], teal: [.005, .60, .58], blue: [.03, .15, 1], violet: [.36, .05, 1], pink: [1, .15, .30], white: [1, .92, .80] }, up = (c, k) => c.map(x => x * k * (1.34 - .36 * (c[0] * .21 + c[1] * .72 + c[2] * .07) / Math.max(...c))), HOT = [2.1, 1.95, 1.7];
+const spin = () => { const a = rnd() * 6.28, b = rnd() * 6.28, c = rnd() * 6.28, [A, B, D, E, F, G] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b), Math.cos(c), Math.sin(c)]; return [D * F, B * E * F + A * G, -A * E * F + B * G, -D * G, -B * E * G + A * F, A * E * G + B * F, E, -B * D, A * D] };
+const add = (x, y, o) => { const f = { k: 0, m: ball, t0: now, x, y, n: 280, sp: 50, kd: 1.8, g: 8, life: 2.5, K: 9, dt: 3.2, sz: 2.35, tw: .7, vr: .12, pet: 0, A: HOT, B: C.gold, E: C.gold, R: spin(), lit: 1, ...o }; f.end = f.k === 1 ? f.kd + .7 : f.life * 1.17; f.n = Math.min(f.n, f.m.n); live.push(f); return f };
+const fit = () => clamp(hz / U / 111, .78, 1.12);
+const boom = {
+  first(x, y) { const s = fit(); add(x, y, { n: 640, K: 15, dt: 2.5, sp: 66 * s, kd: 1.62, g: 5.5, life: 3.5, B: up(C.silver, 1.1), E: up(C.gold, 1.2), vr: .08, lit: 3 }); add(x, y, { n: 420, K: 8, dt: 4, sp: 46 * s, kd: 1.7, g: 5, life: 3.0, pet: 8, B: up(C.blue, 1.7), E: up(C.violet, 1.7), A: [1.2, 1.5, 2.4], vr: .3, tw: .9, lit: 1.2 }); S.boom(1.25, 0); S.crackle(0, .9) },
+  chry(x, y, c, s = 1) { s *= fit(); add(x, y, { n: 430 * Math.min(1, .45 + s * .55) | 0, K: 13, dt: 2.7, sp: 58 * s, kd: 1.72, g: 8, life: 2.6, B: up(c, 1.35), E: up(mixc(c, C.white, .55), 1.1), lit: 1.6 * s }); S.boom(.8 * s, x / span * 1.6) },
+  peony(x, y, c, s = 1) { s *= fit(); add(x, y, { n: 330 * Math.min(1, .45 + s * .55) | 0, K: 7, dt: 4.2, sp: 54 * s, kd: 1.9, g: 9, life: 2.35, B: up(c, 1.5), E: up(mixc(c, C.gold, .4), 1.1), lit: 1.4 * s }); S.boom(.7 * s, x / span * 1.6) },
+  two(x, y, c, s = 1, d = C.white) { this.chry(x, y, c, s); s *= fit(); add(x, y, { n: 150, K: 3, dt: 5, sp: 25 * s, kd: 1.75, g: 8, life: 2.4, B: up(d, 1.4), E: up(d, 1.1), lit: .4 }) },
+  willow(x, y, s = 1) { s *= fit(); add(x, y, { n: 290, K: 14, dt: 1.25, sp: 50 * s, kd: 1.25, g: 11.5, life: 4.7, B: up(C.gold, 1.15), E: up(mixc(C.gold, C.silver, .5), 1), vr: .34, tw: 1, lit: 1.7 * s }); S.boom(.95 * s, x / span * 1.6); S.crackle(x / span * 1.6, 1.3) },
+};
+const mixc = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
+function shoot(x, y, T, f) { add(x, y, { k: 1, n: 4, sp: x * .45 + (rnd() - .5) * 5, kd: T, g: 0, life: 99, K: 15, dt: .036 * Math.max(1, T * .95), sz: 2.35, A: [2.2, 1.7, 1.0], B: [1.1, .42, .10], lit: 0 }); S.rise(T, x / span * 1.6); later(T, () => f(x, y)) }
+
+/* ───────── 순서 ───────── */
+let mode = 'code', tapFrom = 1e9, T0 = 0, nTap = 0;
+const say = t => { $('count').innerHTML = t ? `<span>${t}</span>` : '' };
+const spot = (x, f) => [x * clamp(span / 100, 1, 1.9), f * hz / U], mid = () => .5 * hz / U;
+const SHOW = [ // 터지는 때(초), 가로, 높이, 모양, 색, 크기
+  [5.9, -3, .64, 'chry', 'rose', 1.06], [6.45, 34, .43, 'chry', 'silver', .74], [6.7, -33, .74, 'peony', 'orange', .70], [6.9, 33, .77, 'peony', 'orange', .74], [7.1, -31, .38, 'chry', 'silver', .84],
+  [8.2, -22, .68, 'chry', 'teal', .94], [8.45, 23, .64, 'chry', 'teal', 1.12], [8.8, -35, .43, 'peony', 'teal', .62], [9.0, 1, .34, 'chry', 'gold', .86], [9.3, 33, .33, 'chry', 'silver', .78],
+  [10.2, 1, .68, 'two', 'blue', 1.14], [10.6, -34, .78, 'peony', 'violet', .80], [10.8, 34, .76, 'peony', 'violet', .78], [11.05, -28, .37, 'chry', 'gold', .86], [11.3, 30, .36, 'chry', 'gold', .86],
+  [12.4, -25, .71, 'chry', 'red', 1.02], [12.6, 5, .82, 'peony', 'orange', .76], [12.9, 3, .32, 'chry', 'white', .90], [13.15, 31, .62, 'chry', 'pink', 1.02], [13.4, -32, .35, 'peony', 'gold', .72],
+  [14.6, 0, .74, 'willow', 'gold', 1.22], [14.8, -27, .66, 'willow', 'gold', 1.06], [15.0, 27, .67, 'willow', 'gold', 1.06], [15.2, -12, .50, 'willow', 'gold', .9], [15.4, 14, .49, 'willow', 'gold', .9], [15.6, -29, .35, 'peony', 'red', .70], [15.8, 29, .35, 'peony', 'red', .70],
+].map(([t, x, f, k, c, s]) => ({ T: .9 + f * .35, t: t - .9 - f * .35, x, f, k, c, s })).sort((a, b) => a.t - b.t);
+const lineOf = (k, c, x, y) => `night.launch(${k === 'willow' ? 'Willow' : 'Burst'}("${c}", ${x}, ${y}))`;
+const burst = (k, c, s) => (x, y) => k === 'willow' ? boom.willow(x, y, s) : boom[k](x, y, C[c], s);
+const button = (cls, text) => { $('run').className = cls; $('run').lastChild.data = text; $('run').disabled = cls === 'on' };
+function show() {
+  const w = mode === 'free' ? .7 : 0; mode = 'show'; Q.length = 0; nTap = 0; T0 = now + w; tapFrom = T0 + 3.4; wipe(); say(''); $('tip').classList.remove('on'); $('greet').classList.remove('on'); button('on', '실행 중');
+  [3, 2, 1].forEach((n, i) => later(w + i, () => say(n)));
+  later(w, () => shoot(0, mid(), 3, (x, y) => { boom.first(x, y); say(''); $('greet').classList.add('on') }));
+  for (const e of SHOW) later(w + e.t, () => shoot(...spot(e.x, e.f), e.T, burst(e.k, e.c, e.s)));
+  later(w + 19.4, () => { mode = 'free'; $('tip').classList.add('on'); button('re', '다시 실행'); idle() });
+}
+const NAMES = Object.keys(C).filter(c => c !== 'white'), KIND = ['two', 'chry', 'willow', 'peony'], pick = a => a[rnd() * a.length | 0];
+function fling(x, y, T, k) { const c = k === 'willow' ? 'gold' : pick(NAMES); if (mode === 'free') write(lineOf(k, c, Math.round(50 + x / span * 100), Math.round(y * U / hz * 100))); shoot(x, y, T, burst(k, c, .95)) }
+function idle() { if (mode !== 'free') return; fling(...spot((rnd() - .5) * 74, .42 + rnd() * .40), 1.15, pick(KIND)); later(1.5 + rnd() * 1.6, idle) }
+function tap(px, py) { if (mode === 'code' || now < tapFrom || py > vis) return; const y = clamp((hz - py) / U, 24, hz / U - 8), x = clamp((px - W / 2) / U, -span / 2 + 5, span / 2 - 5); fling(x, y, .5 + y / 400, KIND[nTap++ % KIND.length]); $('tip').classList.remove('on') }
+
+/* ───────── 소리 ───────── */
+const S = (() => {
+  let A = null, out, rv, nz, cr, on = true; const ok = () => A && A.state === 'running' && !S.off;
+  const pan = x => { const p = A.createStereoPanner ? A.createStereoPanner() : A.createGain(); if (p.pan) p.pan.value = clamp(x, -.7, .7); p.connect(out); p.connect(rv); return p };
+  const noise = (t, d) => { const s = A.createBufferSource(); s.buffer = nz; s.loop = true; s.start(t, rnd()); s.stop(t + d); return s }, gain = v => { const g = A.createGain(); g.gain.value = v; return g };
+  return {
+    off: false,
+    init() {
+      if (A) { A.resume(); return } const K = window.AudioContext || window.webkitAudioContext; if (!K) return; A = new K(); A.resume(); const n = A.sampleRate; out = gain(on ? .8 : 0); const c = A.createDynamicsCompressor(); c.threshold.value = -16; c.ratio.value = 6; c.attack.value = .002; c.release.value = .25; out.connect(c); c.connect(A.destination);
+      nz = A.createBuffer(1, n * 2, n); let d = nz.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rnd() * 2 - 1;
+      const ir = A.createBuffer(2, n * 2.4 | 0, n); for (let k = 0; k < 2; k++) { d = ir.getChannelData(k); let l = 0; for (let i = 0; i < d.length; i++) { const q = i / d.length; l += (rnd() * 2 - 1 - l) * (.30 - .24 * q); d[i] = l * Math.pow(1 - q, 3) * (i < n * .012 ? 0 : 1) } } rv = A.createConvolver(); rv.buffer = ir; const g = gain(.55); rv.connect(g); g.connect(out);
+      cr = A.createBuffer(1, n * 2 | 0, n); d = cr.getChannelData(0); for (let k = 0; k < 230; k++) { const t = Math.pow(rnd(), .8) * 1.85 * n | 0, a = (.3 + rnd() * .7) * (1 - t / d.length), m = (.0012 + rnd() * .003) * n; for (let i = 0; i < m * 4 && t + i < d.length; i++) d[t + i] += (rnd() * 2 - 1) * a * Math.exp(-i / m) }
+    },
+    toggle() { on = !on; if (A) out.gain.setTargetAtTime(on ? .8 : 0, A.currentTime, .05); return on },
+    rise(T, x) { if (!ok()) return; const t = A.currentTime, g = gain(0), f = A.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.6; f.frequency.setValueAtTime(420, t); f.frequency.exponentialRampToValueAtTime(1700, t + T); g.gain.linearRampToValueAtTime(.06, t + T * .3); g.gain.linearRampToValueAtTime(.0, t + T); noise(t, T).connect(f).connect(g).connect(pan(x)) },
+    boom(v, x) {
+      if (!ok()) return; const t = A.currentTime + .02, p = pan(x), o = A.createOscillator(), g = gain(0), f = A.createBiquadFilter(), h = gain(0); v = Math.min(1.2, v);
+      o.frequency.setValueAtTime(128, t); o.frequency.exponentialRampToValueAtTime(34, t + .38); g.gain.setValueAtTime(.95 * v, t); g.gain.exponentialRampToValueAtTime(.001, t + .95); o.connect(g).connect(p); o.start(t); o.stop(t + 1);
+      f.type = 'lowpass'; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(160, t + .6); h.gain.setValueAtTime(.55 * v, t); h.gain.exponentialRampToValueAtTime(.001, t + 1.2); noise(t, 1.25).connect(f).connect(h).connect(p);
+    },
+    crackle(x, d) { if (!ok()) return; const t = A.currentTime + d, s = A.createBufferSource(), f = A.createBiquadFilter(), g = gain(.34); s.buffer = cr; s.playbackRate.value = .85 + rnd() * .3; f.type = 'highpass'; f.frequency.value = 1500; s.connect(f).connect(g).connect(pan(x)); s.start(t) },
+    level() { if (!A) return null; const a = A.createAnalyser(); a.fftSize = 4096; out.connect(a); return new Promise(r => setTimeout(() => { const d = new Float32Array(4096); a.getFloatTimeDomainData(d); r({ state: A.state, peak: Math.max(...d.map(Math.abs)) }) }, 120)) },
+  };
+})();
+
+/* ───────── 그리기 ───────── */
+function draw() {
+  const lit = [0, 0, 0]; for (let i = live.length; i--;) { const f = live[i], a = now - f.t0; if (a > f.end) { live.splice(i, 1); continue } if (f.lit) { const e = f.lit * Math.exp(-a * 1.9); for (let k = 0; k < 3; k++) lit[k] += (f.B[k] * .7 + .3) * e } }
+  const town_ = (pj, mini) => { gl.useProgram(pCity.p); const u = pCity.u; gl.uniform4fv(u.uPj, pj); gl.uniform1f(u.uNow, now); gl.uniform1f(u.uMini, mini); gl.uniform1f(u.uSp, span + 6); gl.uniform3fv(u.uLit, lit); if (!mini) { gl.disable(gl.BLEND); gl.bindVertexArray(hull.a); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, hull.n) } gl.enable(gl.BLEND); gl.bindVertexArray(town.a); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, town.n) };
+  const fire = (pj, mini) => { gl.useProgram(pFire.p); const u = pFire.u; gl.uniform4fv(u.uPj, pj); gl.uniform1f(u.uNow, now % 600); gl.uniform1f(u.uMini, mini); for (const f of live) { gl.bindVertexArray(f.m.a); gl.uniform1f(u.uT, now - f.t0); gl.uniform1f(u.uVr, f.vr); gl.uniform4f(u.uO, f.x, f.y, f.k, f.pet); gl.uniform4f(u.uP, f.sp, f.kd, f.g, f.life); gl.uniform4f(u.uQ, f.K, f.dt, f.sz, f.tw); gl.uniform3fv(u.uA, f.A); gl.uniform3fv(u.uB, f.B); gl.uniform3fv(u.uE, f.E); gl.uniformMatrix3fv(u.uR, false, f.R); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6 * (f.K + 1), mini && !f.k ? f.n >> 1 : f.n) } };
+  const to = r => { gl.bindFramebuffer(gl.FRAMEBUFFER, r ? r.f : null); gl.viewport(0, 0, r ? r.w : cv.width, r ? r.h : cv.height) }, full = () => { gl.bindVertexArray(none); gl.drawArrays(gl.TRIANGLES, 0, 3) };
+  gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 1);
+  to(sky); gl.clear(gl.COLOR_BUFFER_BIT); let pj = [2 / span, 2 * U / hz, 0, -1]; town_(pj, 1); fire(pj, 1); tex(1, sky); gl.generateMipmap(gl.TEXTURE_2D);
+  to(main); gl.disable(gl.BLEND); gl.useProgram(pBack.p); const b = pBack.u, d = main.h / H; gl.uniform2f(b.uS, main.w, main.h); gl.uniform1f(b.uHz, (H - hz) * d); gl.uniform1f(b.uU, U * d); gl.uniform1f(b.uVi, (vis - hz) * d); gl.uniform1f(b.uNow, now); gl.uniform3fv(b.uLit, lit); full();
+  pj = [2 / span, 2 * U / H, 0, 1 - 2 * hz / H]; town_(pj, 0); fire(pj, 0); gl.disable(gl.BLEND);
+  gl.useProgram(pDown.p); let s = main; for (const t of bl) { to(t); tex(2, s); gl.uniform2f(pDown.u.uH, 1 / s.w, 1 / s.h); full(); s = t }
+  gl.useProgram(pUp.p); gl.enable(gl.BLEND); gl.blendFunc(gl.CONSTANT_COLOR, gl.ONE); gl.blendColor(.66, .66, .66, 1); for (let i = bl.length - 1; i > 0; i--) { to(bl[i - 1]); tex(2, bl[i]); gl.uniform2f(pUp.u.uH, 1 / bl[i].w, 1 / bl[i].h); full() } gl.disable(gl.BLEND);
+  to(null); gl.useProgram(pLast.p); tex(2, main); tex(3, bl[0]); gl.uniform1f(pLast.u.uK, .135); gl.uniform1f(pLast.u.uNow, now); full();
+  const y = hz * .5; $('greet').style.transform = $('count').style.transform = `translateY(${y}px)`; $('tip').style.transform = `translateY(${hz + (vis - hz) * .5 - 8}px)`;
+}
+const step = dt => { now += dt; for (let i = 0; i < 60 && Q.length && Q[0][0] <= now; i++) Q.shift()[1]() };
+
+/* ───────── 코드 창: 불꽃이 하나 올라갈 때마다 한 줄씩 적히고 위로 올라간다 ───────── */
+const SRC = [ // [적기 시작, 다 적은 때, 글]
+  [0, 0, 'from river import Night'], [0, 0, 'from spark import Rocket, Burst, Willow'], [0, 0, ''], [0, 0, `CHARS = "*+|/-:.'"`], [0, 0, 'WATER = "-=~"'], [0, 0, 'night = Night("Seoul", CHARS, WATER)'],
+  [.1, .1, ''], [.1, .8, 'for n in (3, 2, 1):'], [.9, 1.5, '    night.show(n)'], [1.6, 2.2, '    night.wait(1)'], [2.4, 2.4, ''], [2.4, 3.2, 'night.launch(Rocket("silver"))'], [3.3, 4.5, 'night.write("Happy New Year 2027")'], [4.6, 4.6, ''],
+  ...SHOW.map(e => [e.t - .1, e.t + .35, lineOf(e.k, e.c, 50 + e.x, Math.round(e.f * 100))]), [17.6, 17.6, ''], [17.6, 18.6, '# 하늘을 눌러 보세요'],
+], HEAD = 6, keys = [], ends = [], rows = [], KIN = ['c', 's', 'k', 'd', 'f', 'n', 'n', 'p'];
+let typed = 0, cur = -1;
+function write(text) {
+  const i = rows.length, li = document.createElement('li'); li.dataset.n = i + 1; li.hidden = true; $('code').append(li); rows.push(li);
+  for (const m of text.matchAll(/(#.*)|("[^"]*")|\b(from|import|for|in|while)\b|\b(\d+)\b|([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)|(\s+)|(.)/g)) { const s = document.createElement('span'); s.className = KIN[m.slice(1).findIndex(x => x !== undefined)]; li.append(s); for (const ch of m[0]) keys.push([i, s, ch]) } ends.push(keys.length);
+}
+SRC.forEach(l => write(l[2])); const PRE = ends[HEAD - 1];
+function wipe() { while (rows.length > SRC.length) rows.pop().remove(); ends.length = SRC.length; keys.length = ends[SRC.length - 1]; typed = Math.min(typed, PRE); keys.forEach((k, i) => { if (i >= typed) k[1].textContent = '' }); rows.forEach((r, i) => { r.hidden = i >= HEAD; r.classList.remove('at') }); cur = -1; $('code').style.transform = '' }
+function typeTo(n) {
+  n = Math.min(n, keys.length); if (typed >= n) return;
+  while (typed < n) { const [i, s, ch] = keys[typed++]; s.textContent += ch; if (i !== cur) { rows[cur]?.classList.remove('at'); for (let k = Math.max(0, cur); k <= i; k++) rows[k].hidden = false; rows[cur = i].classList.add('at') } }
+  const h = rows[0].offsetHeight, room = Math.floor(($('view').clientHeight - 20) / h); $('code').style.transform = `translateY(${-Math.max(0, cur + 1 - room) * h}px)`;
+}
+const due = t => { let n = PRE; for (let i = HEAD; i < SRC.length && t >= SRC[i][0]; i++) { const [a, b] = SRC[i], e = Math.min(b, SRC[i + 1]?.[0] ?? b); n = ends[i - 1] + (ends[i] - ends[i - 1]) * clamp((t - a) / Math.max(.01, e - a), 0, 1) | 0 } return n };
+
+/* ───────── 시작 ───────── */
+function start() { if (mode === 'show') return; S.init(); typeTo(PRE); $('run').blur(); show() }
+document.addEventListener('click', e => { if (e.target.closest('#run') || mode === 'code') start(); else S.init() });
+$('snd').onclick = e => { e.stopPropagation(); S.init(); e.currentTarget.setAttribute('aria-pressed', S.toggle()) };
+cv.addEventListener('pointerdown', e => tap(e.clientX, e.clientY));
+addEventListener('resize', () => { if (!size) resize() }); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 300) });
+dpr = Math.min(devicePixelRatio || 1, 2.5); resize(); document.fonts?.ready.then(() => { if (mode === 'code') resize() });
+const type = ms => { if (mode === 'show') typeTo(due(now - T0)); else if (mode === 'free') typeTo(typed + Math.ceil(ms * .07)); else if (typed < PRE) { typeTo(still ? PRE : Math.min(PRE, (now - .4) * 70 | 0)); if (typed === PRE) $('run').classList.add('go') } };
+const full = dpr; let last = 0, acc = 0, cnt = 0, slow = 0, fast = 0, back = 3, hold = false; const loop = t => {
+  requestAnimationFrame(loop); if (hold) return; const ms = t - last; last = t; if (ms > 500) return; step(Math.min(.1, ms / 1000)); type(ms); draw();
+  acc += ms; if (++cnt < 30) return; const a = acc / cnt; acc = cnt = 0; slow = a > (dpr > 2 ? 21 : 39) ? slow + 1 : 0; fast = a < 19 ? fast + 1 : 0; // 느린 기기에서는 조금 덜 또렷하게
+  if (slow > 1 && dpr > .8) { slow = 0; if (a < 60) back = 0; dpr = dpr > 2 ? 2 : Math.max(.75, dpr - .35); resize() }
+  else if (fast > 2 && dpr < full && back > 0) { fast = 0; back--; dpr = full; resize() } // 화면이 뒤에 가려져 느렸던 것이면 다시 또렷하게
+}; requestAnimationFrame(t => { last = t; loop(t) });
+
+if (location.hostname === 'localhost') window.fw = { // 이 컴퓨터에서 볼 때만 쓰는 확인용
+  S, async time(n) { const p = new Uint8Array(4), f = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, p); draw(); f(); const t = performance.now(); for (let i = 0; i < n; i++) { draw(); f() } return +((performance.now() - t) / n).toFixed(2) }, info: () => ({ now, dpr, W, H, U, span, hz, vis, mode, rows: rows.length, live: live.length, town: town.n }), hold: v => hold = v,
+  size(w, h, d) { size = w ? [w, h, d] : null; resize(); live.length = 0 },
+  go(t) { hold = true; S.off = true; if (mode === 'code') start(); while (now < T0 + t) { step(1 / 40); type(25) } draw(); return fw.info() },
+  save(name, text) { draw(); const d = cv.width / W, c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d'); g.drawImage(cv, 0, 0); if (text) { g.font = `500 ${clamp(W * .052, 19, 40) * d}px Jost`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#e9edf7'; g.shadowColor = '#03040a'; g.shadowBlur = 6 * d; for (let i = 0; i < 2; i++) g.fillText(text, c.width / 2, hz * .5 * d) } return fetch('/shot?' + name, { method: 'POST', body: c.toDataURL('image/jpeg', .92) }).then(r => r.text()) },
+};
+})();
+</script>
+</body>
+</html>
